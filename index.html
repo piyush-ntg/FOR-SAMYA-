@@ -86,6 +86,16 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .note p{margin:0 0 .7em}
 .note p:last-child{margin-bottom:0}
 .note .spacer{float:right;width:64px;height:60px}
+.why{font-family:"Caveat","Segoe Print",cursive;font-size:clamp(1.6rem,6.4vw,2rem);margin:6px 0 2px;font-weight:700}
+.hint{margin:0 0 12px;color:var(--soft);font-size:.95rem}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:0 0 20px}
+.fc{perspective:800px;background:none;border:0;padding:0;box-shadow:none;height:124px;border-radius:20px;font-weight:400}
+.fci{position:relative;width:100%;height:100%;transition:transform .6s cubic-bezier(.3,1.3,.5,1);transform-style:preserve-3d}
+.fc.on .fci{transform:rotateY(180deg)}
+.fc .f,.fc .b{position:absolute;inset:0;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px;-webkit-backface-visibility:hidden;backface-visibility:hidden;box-shadow:0 6px 16px var(--shadow)}
+.fc .f{background:linear-gradient(145deg,#ff7eb3,var(--yes));color:#fff;font-size:1.05rem;font-weight:600}
+.fc .f span{font-size:2rem}
+.fc .b{background:rgba(255,253,246,.96);color:#5a1033;transform:rotateY(180deg);font-family:"Caveat","Segoe Print",cursive;font-size:1.3rem;line-height:1.15}
 #bye{display:none;margin:14px 0 0;color:var(--soft);font-size:1.05rem}
 #mute{display:none;position:fixed;right:14px;top:calc(env(safe-area-inset-top,0px) + 12px);z-index:20;width:48px;height:48px;padding:0;font-size:1.4rem;background:var(--card);box-shadow:0 4px 14px var(--shadow);backdrop-filter:blur(6px)}
 </style>
@@ -152,6 +162,16 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
     <p>I genuinely love talking to you. I love how you express yourself, your creativity and the way you see things. And your poems? I genuinely think they’re the best. Maybe I’m biased, but I’ll stand by that. 😂</p>
     <p>And don’t even get me started on your eyes, your hair and those cute cheeks. There’s just something about your smile that makes it really hard not to smile myself.</p>
     <p>I guess what I’m trying to say is that I find you really special, and I’m glad we got to know each other. ❤️</p>
+  </div>
+  <h3 class="why">why i like you 💗</h3>
+  <p class="hint">tap the cards 👇</p>
+  <div class="cards">
+    <button class="fc"><div class="fci"><div class="f"><span>📖</span>Your poems</div><div class="b">Honestly the best. I’ll stand by that 😂</div></div></button>
+    <button class="fc"><div class="fci"><div class="f"><span>🎨</span>Your creativity</div><div class="b">The way you express yourself and see things ✨</div></div></button>
+    <button class="fc"><div class="fci"><div class="f"><span>😊</span>Your smile</div><div class="b">It makes it really hard not to smile myself</div></div></button>
+    <button class="fc"><div class="fci"><div class="f"><span>👀</span>Your eyes</div><div class="b">Don’t even get me started 🥹</div></div></button>
+    <button class="fc"><div class="fci"><div class="f"><span>🎀</span>Your hair</div><div class="b">This one too, okay? 🙈</div></div></button>
+    <button class="fc"><div class="fci"><div class="f"><span>🌸</span>Your cute cheeks</div><div class="b">So cute I can’t handle it 🥺</div></div></button>
   </div>
   <button class="cta" id="thanks">thanks a lott cutie 🥰</button>
   <p id="bye">💖 Piyush is probably smiling somewhere right now 🥹</p>
@@ -317,6 +337,9 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
     noteEl.style.animation = 'pop .7s cubic-bezier(.2,1.4,.4,1)';
     for(var i=0;i<20;i++) setTimeout(float, i*50);
   });
+  Array.prototype.forEach.call(document.querySelectorAll('.fc'), function(c){
+    c.addEventListener('click', function(){ c.classList.toggle('on'); });
+  });
   var thanks = document.getElementById('thanks');
   thanks.addEventListener('click', function(){
     thanks.disabled = true;
@@ -343,3 +366,4 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 </script>
 </body>
 </html>
+
